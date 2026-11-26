@@ -1,0 +1,1173 @@
+/*
+ * New Wings landing page. A printed cinema programme: warm paper, black ink, one seat red.
+ * Type is set like print: a newspaper headline gothic for headings, a letterpress serif for reading, labels in plain
+ * sentence case (no tiny tracked capitals, which read as a web template).
+ * No glows, blur or gradients for light. Motion is short, plays once and never on reduced motion.
+ */
+
+:root {
+  --paper: #f1ebdf;
+  --paper-2: #e6ddcc;
+  --card: #fbf8f1;
+  --ink: #16130f;
+  --ink-2: #4d463c;
+  --ink-3: #6e6658;
+  --red: #b02e1b;
+  --red-dark: #8c2213;
+  --night: #16130f;
+  --night-text: #efe7d8;
+  --night-muted: #b5aa97;
+
+  --gutter: clamp(20px, 4vw, 48px);
+  --max: 1280px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-synthesis: none; /* Caslon has only 400 and 700: never fake other weights or italics */
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.14rem);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border: 1.5px solid var(--ink);
+  font: 700 1.02rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.btn-red {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.btn-red:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-line:hover,
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ink:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.mark {
+  display: flex;
+  gap: 0.22em;
+  font: 800 1.3rem/1 var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: -0.015em;
+}
+
+.mark span:last-child {
+  font-weight: 400;
+}
+
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.top-phone {
+  font-weight: 700;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-phone:hover {
+  color: var(--red);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.eyebrow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: clamp(1.2rem, 3vw, 2rem);
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+/* A thin red rule draws across under the first line. */
+.eyebrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--red);
+  transform-origin: left;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6.6vw, 6.4rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.hero-row {
+  display: grid;
+  gap: 1.6rem;
+  align-items: end;
+  margin-top: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.intro {
+  max-width: 46ch;
+  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .hero-row {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* The photo sits in a wide 2.39:1 frame and opens like the masking in front of a cinema screen. */
+.screen {
+  position: relative;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  background: var(--ink);
+}
+
+.screen img,
+.screen .photo-missing {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.screen .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--ink);
+  transform: scaleY(0);
+  pointer-events: none;
+}
+
+.bar-top {
+  top: 0;
+  transform-origin: top;
+}
+
+.bar-bottom {
+  top: 49.5%;
+  transform-origin: bottom;
+}
+
+.screen figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--ink);
+  color: var(--night-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.screen figcaption span:nth-child(2) {
+  text-align: center;
+  color: var(--night-text);
+}
+
+@media (max-width: 600px) {
+  .screen figcaption {
+    grid-template-columns: 1fr auto;
+  }
+
+  .screen figcaption span:first-child {
+    display: none;
+  }
+
+  .screen figcaption span:nth-child(2) {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen .bar {
+    animation: mask-open 1.35s cubic-bezier(0.65, 0, 0.15, 1) 0.2s both;
+  }
+
+  .eyebrow::after {
+    animation: rule-draw 1s var(--ease) 0.1s both;
+  }
+}
+
+@keyframes mask-open {
+  from {
+    transform: scaleY(0.96);
+  }
+
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Facts ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-block: 1.5px solid var(--ink);
+}
+
+.facts p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: clamp(1rem, 2.5vw, 1.8rem) clamp(0.6rem, 2vw, 1.6rem);
+}
+
+.facts p + p {
+  border-left: 1px solid var(--ink);
+}
+
+.facts p:first-child {
+  padding-left: 0;
+}
+
+.facts strong {
+  font: 800 clamp(1.7rem, 4.4vw, 3.6rem) / 0.9 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.facts span {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+/* ---------- Sections ---------- */
+
+.block {
+  padding-top: clamp(4.5rem, 10vw, 8rem);
+}
+
+.block-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+
+.block-num {
+  font: 700 1rem/1.5 var(--font-body);
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.block-label {
+  font-size: 1rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.block-head h2 {
+  grid-column: 1 / -1;
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  font-weight: 800;
+  max-width: 18ch;
+}
+
+/* Services: a programme list. Hovering a row draws the red rule under it. */
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.svc {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.5rem 1rem;
+  padding: 1.4rem 0 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.svc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease);
+}
+
+.svc:hover::after {
+  transform: scaleX(1);
+}
+
+.svc-num {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 2.1;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s var(--ease);
+}
+
+.svc:hover .svc-num {
+  color: var(--red);
+}
+
+.svc h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  align-self: start;
+}
+
+.svc p {
+  grid-column: 2;
+  max-width: 52ch;
+  color: var(--ink-2);
+}
+
+@media (min-width: 860px) {
+  .svc {
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 2rem;
+    padding: 1.8rem 0 1.9rem;
+  }
+
+  .svc p {
+    grid-column: 3;
+  }
+}
+
+/* Work */
+.work {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(2.2rem, 4vw, 3rem) clamp(1.2rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 700px) {
+  .work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .work {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.job-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 0.6rem;
+  background: var(--paper-2);
+}
+
+.job-meta {
+  font-size: 0.92rem;
+  color: var(--ink-3);
+}
+
+.job h3 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 800;
+}
+
+.job p:not(.job-meta) {
+  color: var(--ink-2);
+}
+
+.job-fitted {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.92rem;
+}
+
+.job-fitted span {
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 0.3rem;
+}
+
+/* A photo that has not arrived: a plain hatched card that says so. */
+.photo-missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 10px, rgb(22 19 15 / 0.08) 10px 11px),
+    var(--paper-2);
+}
+
+.photo-missing span {
+  font-size: 0.92rem;
+  color: var(--ink-3);
+}
+
+.screen .photo-missing {
+  background-color: #2a251f;
+}
+
+/* Clients: the one dark band, like the hall with the lights down. */
+.voices {
+  margin-top: clamp(4.5rem, 10vw, 8rem);
+  padding-block: clamp(4rem, 9vw, 7rem);
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.voices .block-label {
+  color: var(--night-muted);
+}
+
+.voices .block-num {
+  color: #e2654e;
+}
+
+.quotes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .quotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.quotes figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgb(239 231 216 / 0.35);
+}
+
+.quotes blockquote {
+  margin: 0 0 1.4rem;
+  flex: 1;
+}
+
+.quotes blockquote p {
+  font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.quotes blockquote p::before {
+  content: "\201C";
+  display: block;
+  font: 800 3.4rem/0.8 var(--font-display);
+  color: #e2654e;
+  margin-bottom: 0.3rem;
+}
+
+.quotes figcaption {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.92rem;
+}
+
+.quotes figcaption span {
+  color: var(--night-muted);
+}
+
+/* Areas */
+.areas .block-head {
+  margin-bottom: 0.8rem;
+}
+
+.cities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.28em;
+  font: 800 clamp(1.7rem, 4.3vw, 3.7rem) / 0.95 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+/* Plain commas between the places, in the same ink. One line on computers. */
+.cities li:not(:last-child)::after {
+  content: ",";
+}
+
+@media (min-width: 761px) {
+  .cities {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+.areas-note {
+  margin-top: 1.4rem;
+  max-width: 52ch;
+  color: var(--ink-2);
+}
+
+/* Questions: native details, so they work without JavaScript. Height animates where the browser can. */
+.faqs {
+  border-bottom: 1.5px solid var(--ink);
+  max-width: 920px;
+}
+
+.faqs details {
+  border-top: 1px solid var(--ink);
+}
+
+.faqs summary {
+  position: relative;
+  display: block;
+  padding: 1.25rem 3rem 1.25rem 0;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqs summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqs summary::before,
+.faqs summary::after {
+  content: "";
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+
+.faqs summary::after {
+  transform: rotate(90deg);
+}
+
+.faqs details[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.faqs summary:hover {
+  color: var(--red);
+}
+
+.faqs details p {
+  padding: 0 3rem 1.5rem 0;
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+.faqs details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s var(--ease),
+    content-visibility 0.4s allow-discrete;
+}
+
+.faqs details[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqs details::details-content {
+    transition: none;
+  }
+}
+
+/* Enquiry: the form is a ticket with a tear-off stub. */
+.enquire {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(4.5rem, 10vw, 8rem);
+}
+
+@media (min-width: 960px) {
+  .enquire {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+  }
+}
+
+.enquire-text > p {
+  max-width: 44ch;
+  color: var(--ink-2);
+}
+
+.contact {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--ink);
+}
+
+.contact div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.contact dt {
+  font-size: 0.95rem;
+  color: var(--ink-3);
+}
+
+.contact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.contact a:hover {
+  color: var(--red);
+}
+
+.ticket {
+  position: relative;
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgb(22 19 15 / 0.08), 0 14px 30px -22px rgb(22 19 15 / 0.35);
+}
+
+/* `hidden` must win over the display values below (the form script switches the sent panel and buttons). */
+[hidden] {
+  display: none !important;
+}
+
+.ticket-body {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.1rem clamp(1.3rem, 3vw, 2rem) clamp(1.3rem, 3vw, 2rem);
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 clamp(1.3rem, 3vw, 2rem);
+  padding: clamp(1.3rem, 3vw, 2rem) 0 0.9rem;
+  border-bottom: 1.5px solid var(--ink);
+  font: 800 1rem/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.ticket-top span:last-child {
+  color: var(--red);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-row {
+  display: grid;
+  gap: 1.1rem;
+}
+
+@media (min-width: 560px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.field label span {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #a69c8b;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.field ::placeholder {
+  color: #8a8172;
+}
+
+/* A wrong field: a red edge and one plain line under it, written by the form script. */
+.field [aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.field-error {
+  font-size: 0.88rem;
+  color: var(--red);
+}
+
+/* After sending: the ticket keeps its shape, the label reads "Received" and the fields give way to a note. */
+.ticket-sent {
+  display: grid;
+  gap: 0.6rem;
+  min-height: 14rem;
+  align-content: center;
+  padding: 1.6rem clamp(1.3rem, 3vw, 2rem) 2rem;
+}
+
+.ticket-sent h3 {
+  font: 800 clamp(1.6rem, 3vw, 2.2rem)/1 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.ticket-sent h3:focus {
+  outline: none;
+}
+
+.ticket-sent p {
+  max-width: 40ch;
+  color: var(--ink-2);
+}
+
+.ticket-sent a,
+.form-status a,
+.noscript-note a {
+  text-underline-offset: 3px;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status,
+.noscript-note {
+  flex-basis: 100%;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.form-status[data-kind="error"] {
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-sent:not([hidden]) {
+    animation: sent-in 0.45s var(--ease) both;
+  }
+}
+
+@keyframes sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* The stub: a dotted tear line with a notch cut out on each side. */
+.ticket-stub {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  padding: 1.5rem clamp(1.3rem, 3vw, 2rem) clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.ticket-stub::before {
+  left: -11px;
+}
+
+.ticket-stub::after {
+  right: -11px;
+}
+
+.perf {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: repeating-linear-gradient(to right, var(--ink-3) 0 6px, transparent 6px 12px);
+  transform-origin: left;
+}
+
+.stub-note {
+  font-size: 0.88rem;
+  color: var(--ink-3);
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  background: var(--night);
+  color: var(--night-text);
+  padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+  font-size: 0.95rem;
+}
+
+.foot-grid {
+  display: grid;
+  gap: 1.6rem 2rem;
+}
+
+@media (min-width: 860px) {
+  .foot-grid {
+    grid-template-columns: 1.2fr 1.3fr 1fr 1.2fr;
+  }
+}
+
+.foot-name {
+  font: 800 1.5rem/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.foot a {
+  text-underline-offset: 3px;
+}
+
+.foot a:hover {
+  color: #fff;
+}
+
+.foot-3d {
+  font-weight: 700;
+}
+
+.foot-3d span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.foot-3d:hover span {
+  transform: translateX(4px);
+}
+
+.foot-small {
+  grid-column: 1 / -1;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgb(239 231 216 / 0.25);
+  font-size: 0.82rem;
+  color: var(--night-muted);
+}
+
+/* ---------- Phone action bar ---------- */
+
+.action-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: 60px;
+  }
+
+  .top-phone {
+    display: none;
+  }
+
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .action-bar a {
+    display: grid;
+    place-items: center;
+    min-height: 56px;
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .action-bar a + a {
+    border-left: 1px solid rgb(239 231 216 / 0.2);
+  }
+
+  .action-bar a:last-child {
+    background: var(--red);
+  }
+
+  .facts span {
+    font-size: 0.78rem;
+  }
+}
+
+/*
+ * ---------- Reveal on scroll ----------
+ * Pure CSS, tied to the element's own way into the window. No script: a browser without scroll timelines,
+ * a crawler or a screenshot tool simply shows everything. Items in a row start a little after each other (--i).
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: rise var(--ease) both;
+      animation-timeline: view();
+      /* Done within the first 120 px of entering, so nothing sits half-faded at the bottom of the screen. */
+      animation-range: entry calc(var(--i, 0) * 30px) entry calc(120px + var(--i, 0) * 30px);
+    }
+
+    .perf {
+      animation: perf-draw var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes perf-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.test-flag {
+  position: fixed;
+  left: 12px;
+  bottom: 72px;
+  z-index: 30;
+  pointer-events: none;
+  padding: 0.3rem 0.6rem;
+  background: #ffd84d;
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

@@ -1,0 +1,149 @@
+import type { PageContent } from "./types";
+import cinemaHall from "../assets/test/cinema-hall.webp";
+import interior from "../assets/test/interior.webp";
+
+/**
+ * Test content, used until the Sanity project is connected (SANITY_PROJECT_ID unset).
+ *
+ * Writing rules (docs/non-ai-pass.md): plain headings, one fact per sentence, real names and places,
+ * no slogans, no "X, not Y", no short punchy fragments, and clients' words kept as they wrote them.
+ *
+ * Facts come from the 3D site and the three testimonials. Anything marked CHECK is a guess.
+ * The two photos are stand-ins copied from the 3D site's film frames and are NOT New Wings jobs:
+ * never publish them as "our work". See CONTENT-TODO.md.
+ */
+export const testContent: PageContent = {
+  isTest: true,
+  heading: "Cinema and home theatre equipment across India",
+  intro:
+    "New Wings Solutions supplies and fits cinema equipment across India. " +
+    "We work with cinema owners on new halls and upgrades, and with families who want a theatre at home.",
+  heroPhoto: {
+    kind: "local",
+    src: cinemaHall,
+    alt: "Rows of brown leather recliners in a curved cinema hall with warm ceiling lights",
+    caption: "Test photo, to be replaced with a New Wings job",
+  },
+  services: [
+    {
+      name: "Home theatre",
+      text: "We fit home theatres in Chennai, Bangalore, Andhra and Kerala. We look at the room before suggesting anything, because the screen size, the projector and where the speakers go all depend on it.",
+    },
+    {
+      name: "Private theatre",
+      text: "Small theatres for homes, clubs and offices. We plan the acoustics along with the interior, so the room doesn’t echo.",
+    },
+    {
+      name: "Commercial cinema",
+      text: "New single screens, or upgrades to a hall that’s already running, from Chennai to Kerala. You can change one part at a time if that suits the budget.",
+    },
+    {
+      name: "Screens and 3D",
+      text: "We’re an official Galalite screen dealer. Silver screens for 3D and white screens for 2D, made to the size of your wall and sent all over India. We also supply 3D systems and glasses.",
+    },
+    {
+      name: "Projectors",
+      text: "4K and laser projectors, with lamps and spares. Sree Padman Theatre in Kerala needed a 4K Sony at short notice, and we delivered it in two days.",
+    },
+    {
+      name: "Sound",
+      text: "Speakers, amplifiers and processors, chosen for the size and shape of the room.",
+    },
+    {
+      name: "Seating",
+      text: "Recliners and cinema chairs. We help plan the rows and steps so every seat sees the whole screen.",
+    },
+    {
+      name: "Interiors and acoustics",
+      text: "Wall panels, ceilings, carpet and lighting. In a theatre the interior affects the sound, so we plan the two together.",
+    },
+  ],
+  projects: [
+    {
+      title: "Sree Padman Theatre",
+      place: "Kerala",
+      kind: "Commercial cinema",
+      fitted: ["Sony 4K projector", "Setup"],
+      note: "They asked for a 4K projector at the last minute. We delivered it in two days and helped set it up for a big new release.",
+    },
+    {
+      title: "Cinebinge Private Theatre",
+      place: "Bangalore",
+      kind: "Private theatre",
+      fitted: ["Interior design", "Acoustic treatment"],
+      note: "Interior design for a small private theatre. The client wanted it planned early so the room wouldn’t echo.",
+      photo: {
+        kind: "local",
+        src: interior,
+        alt: "A private theatre with two rows of fabric recliners, wood panelled walls and step lights",
+        caption: "Test photo",
+      },
+    },
+    {
+      title: "Jothi Cinema",
+      place: "Chennai",
+      kind: "Commercial cinema",
+      fitted: ["Galalite silver screen", "3D glasses"],
+      note: "A new silver screen and 3D glasses, delivered on the date we gave.",
+    },
+  ],
+  // The clients' own words. Only obvious spelling and capitals are fixed. They still need to approve this.
+  testimonials: [
+    {
+      name: "Sundar",
+      place: "Jothi Cinema, Chennai",
+      quote:
+        "We bought silver screen and 3D glasses from New Wings Solutions. They gave best quality, especially the screen was very good, it’s Galalite brand, and on time delivery. Planning to do more business with them. I’ll recommend them for sure!",
+    },
+    {
+      name: "Sam",
+      place: "Cinebinge Private Theatre, Bangalore",
+      quote:
+        "I went to New Wings Solutions for mini private theatre interior design. Their team is more creative and they have good technical knowledge to avoid echo. The pre-planning and on-time delivery is the best thing from them.",
+    },
+    {
+      name: "Roshan",
+      place: "Sree Padman Theatre, Kerala",
+      quote:
+        "Sree Padman Theatre bought a 4K Sony projector from them. We requested that projector at the last minute, and within two days they delivered as they promised. We ran a big new movie on that projector and they helped to set it up. Thank you!",
+    },
+  ],
+  faqs: [
+    {
+      question: "Do you only sell equipment, or do you fit it too?",
+      answer:
+        "Both. Some clients buy one item from us, like a screen or a projector. Others give us the whole room, from the interior to the sound.",
+    },
+    {
+      question: "How much does a home theatre cost?",
+      answer:
+        "It depends on the room size, the screen, how many seats you want and how much interior work is needed. Send us the room size and a rough budget and we’ll tell you what fits.", // CHECK
+    },
+    {
+      question: "Do you work with old single-screen cinemas?",
+      answer:
+        "Yes. Jothi Cinema in Chennai came to us for a new screen and 3D glasses, and Sree Padman Theatre in Kerala for a 4K projector. You can upgrade one part at a time.", // CHECK
+    },
+    {
+      question: "Do you visit the site before quoting?",
+      answer:
+        "For a full room, yes, we’d rather see the space first. For equipment only, photos and measurements are usually enough.", // CHECK
+    },
+    {
+      question: "Are you an official Galalite dealer?",
+      answer:
+        "Yes. We supply and fit Galalite screens in Chennai, Bangalore, Andhra and Kerala, and send them to cinemas all over India. Silver screens if you’ll show 3D, white screens for 2D only. We’ll help you choose the size and gain for your hall.",
+    },
+  ],
+  // The key words come first: Google cuts titles at about 60 characters. The name shows beside it as the site name.
+  seoTitle: "Cinema & Home Theatre Installation | Chennai, Bangalore, Andhra, Kerala",
+  seoDescription:
+    "Official Galalite screen dealer. Screens, projectors, sound and seating for cinemas and home theatres in Chennai, Bangalore, Andhra and Kerala, and all over India.",
+  business: {
+    name: "New Wings Solutions",
+    phone: "+91 94445 46390", // CHECK: same number as WhatsApp?
+    whatsapp: "919444546390",
+    email: "newwingssales@gmail.com",
+    areas: ["Chennai", "Bangalore", "Andhra", "Kerala"], // From the user (2026-11-26). Jobs also come from all over India.
+  },
+};

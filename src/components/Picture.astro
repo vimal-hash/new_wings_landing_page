@@ -1,0 +1,68 @@
+---
+/**
+ * One photo, from this project or from Sanity, always with width, height and a sizes hint.
+ * No photo yet → a hatched stand-in that says so, instead of a fake picture.
+ */
+import { Picture as AstroPicture } from "astro:assets";
+import { sanityImageUrl } from "../lib/content";
+import type { Photo } from "../lib/types";
+
+interface Props {
+  photo?: Photo;
+  sizes: string;
+  widths: number[];
+  /** width / height of the frame the photo fills (object-fit: cover). */
+  aspect: number;
+  eager?: boolean;
+  class?: string;
+  missing?: string;
+}
+
+const { photo, sizes, widths, aspect, eager = false, class: className, missing = "Photo to come" } = Astro.props;
+const largest = Math.max(...widths);
+const frameHeight = Math.round(largest / aspect);
+const loading = eager ? "eager" : "lazy";
+const fetchpriority = eager ? "high" : "auto";
+// Never ask for a local photo wider than its source file.
+const localWidths = photo?.kind === "local" ? [...new Set(widths.map((w) => Math.min(w, photo.src.width)))] : widths;
+---
+
+{
+  !photo ? (
+    <div class:list={["photo-missing", className]} style={`aspect-ratio:${aspect}`} role="img" aria-label={missing}>
+      <span>{missing}</span>
+    </div>
+  ) : photo.kind === "local" ? (
+    <AstroPicture
+      src={photo.src}
+      alt={photo.alt}
+      widths={localWidths}
+      width={Math.max(...localWidths)}
+      height={Math.round(Math.max(...localWidths) / aspect)}
+      fit="cover"
+      sizes={sizes}
+      formats={["avif"]}
+      fallbackFormat="webp"
+      quality={62}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+      class={className}
+      style={`aspect-ratio:${aspect}`}
+    />
+  ) : (
+    <img
+      src={sanityImageUrl(photo.ref, largest, frameHeight)}
+      srcset={widths.map((w) => `${sanityImageUrl(photo.ref, w, Math.round(w / aspect))} ${w}w`).join(", ")}
+      sizes={sizes}
+      width={largest}
+      height={frameHeight}
+      alt={photo.alt}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding="async"
+      class={className}
+      style={`aspect-ratio:${aspect}`}
+    />
+  )
+}

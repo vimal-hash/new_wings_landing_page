@@ -1,0 +1,404 @@
+---
+import { Font, getImage } from "astro:assets";
+import Picture from "../components/Picture.astro";
+import { getContent, sanityImageUrl } from "../lib/content";
+import "../styles/site.css";
+
+const c = await getContent();
+const b = c.business;
+const canonical = new URL("/services", Astro.site).href;
+const tel = `tel:${b.phone.replace(/[^\d+]/g, "")}`;
+const whatsapp = `https://wa.me/${b.whatsapp}?text=${encodeURIComponent("Hello New Wings, I’d like to ask about ")}`;
+const mail = `mailto:${b.email}`;
+const pad = (n: number) => String(n).padStart(2, "0");
+const list = (items: string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+// Picture shown when the page is shared (WhatsApp, LinkedIn): the main photo at 1200 x 630.
+const hero = c.heroPhoto;
+const shareImage = !hero
+  ? undefined
+  : hero.kind === "local"
+    ? new URL((await getImage({ src: hero.src, width: 1200, height: 630, format: "jpeg", fit: "cover" })).src, Astro.site).href
+    : sanityImageUrl(hero.ref, 1200, 630);
+
+const address = b.address && Object.values(b.address).some(Boolean)
+  ? {
+      "@type": "PostalAddress",
+      streetAddress: b.address.street,
+      addressLocality: b.address.city,
+      addressRegion: b.address.state,
+      postalCode: b.address.postcode,
+      addressCountry: "IN",
+    }
+  : undefined;
+
+// Full names for the places in "Where we work", for the structured data.
+const PLACES: Record<string, { type: "City" | "State"; name: string }> = {
+  Chennai: { type: "City", name: "Chennai" },
+  Bangalore: { type: "City", name: "Bengaluru" },
+  Bengaluru: { type: "City", name: "Bengaluru" },
+  Hyderabad: { type: "City", name: "Hyderabad" },
+  Andhra: { type: "State", name: "Andhra Pradesh" },
+  "Andhra Pradesh": { type: "State", name: "Andhra Pradesh" },
+  Telangana: { type: "State", name: "Telangana" },
+  Kerala: { type: "State", name: "Kerala" },
+  Karnataka: { type: "State", name: "Karnataka" },
+  "Tamil Nadu": { type: "State", name: "Tamil Nadu" },
+};
+
+// What Google reads about the business. Only facts that are on the page.
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": `${canonical}#business`,
+      name: b.name,
+      url: canonical,
+      telephone: b.phone,
+      email: b.email,
+      image: shareImage,
+      address,
+      description: c.intro,
+      // Short names on the page ("Andhra") become the full names Google matches; jobs also come from all of India.
+      areaServed: [
+        ...b.areas.map((name) => {
+          const place = PLACES[name];
+          return place ? { "@type": place.type, name: place.name } : { "@type": "Place", name };
+        }),
+        { "@type": "Country", name: "India" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Cinema and home theatre services",
+        itemListElement: c.services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.name, description: s.text },
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: c.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ],
+};
+
+const products = [
+  "Home theatre",
+  "Private theatre",
+  "Commercial cinema",
+  "Screen or 3D",
+  "Projector",
+  "Sound",
+  "Seating",
+  "Interiors and acoustics",
+  "Something else",
+];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.seoTitle}</title>
+    <meta name="description" content={c.seoDescription} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f1ebdf" />
+    <link rel="icon" href="/_content/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={b.name} />
+    <meta property="og:title" content={c.seoTitle} />
+    <meta property="og:description" content={c.seoDescription} />
+    <meta property="og:url" content={canonical} />
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
+    <noscript><style>.ticket-stub .btn, .stub-note { display: none; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top wrap">
+      <a class="mark" href="/services">
+        <span>New Wings</span> <span>Solutions</span>
+      </a>
+      <nav class="top-links" aria-label="Contact">
+        <a class="top-phone" href={tel}>{b.phone}</a>
+        <a class="btn btn-ink btn-small" href="#enquire">Enquire</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <p class="eyebrow"><span>Supply, fitting and service</span><span>{b.areas.join(" · ")}</span></p>
+        <h1 id="hero-title">{c.heading}</h1>
+        <div class="hero-row">
+          <p class="intro">{c.intro}</p>
+          <div class="ctas">
+            <a class="btn btn-red" href="#enquire">Send an enquiry</a>
+            <a class="btn btn-line" href={whatsapp} rel="noopener">WhatsApp us</a>
+          </div>
+        </div>
+        <figure class="screen">
+          <Picture
+            photo={hero}
+            widths={[480, 640, 800, 1120, 1600]}
+            sizes="(min-width: 1340px) 1240px, 94vw"
+            aspect={2.39}
+            eager
+          />
+          <span class="bar bar-top" aria-hidden="true"></span>
+          <span class="bar bar-bottom" aria-hidden="true"></span>
+          {
+            hero?.caption && (
+              <figcaption>
+                <span>Screen 1</span>
+                <span>{hero.caption}</span>
+                <span>2.39 : 1</span>
+              </figcaption>
+            )
+          }
+        </figure>
+      </section>
+
+      <section class="facts wrap" aria-label="In short">
+        <p><strong>5+</strong><span>years fitting theatres</span></p>
+        <p><strong>50+</strong><span>clients across India</span></p>
+        <p><strong>Galalite</strong><span>official screen dealer</span></p>
+      </section>
+
+      <section class="block wrap" id="services" aria-labelledby="services-title">
+        <header class="block-head" data-reveal>
+          <span class="block-num">01</span>
+          <p class="block-label">Services</p>
+          <h2 id="services-title">What we supply and fit</h2>
+        </header>
+        <ol class="services">
+          {
+            c.services.map((s, i) => (
+              <li class="svc" data-reveal style={`--i:${i % 4}`}>
+                <span class="svc-num">{pad(i + 1)}</span>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="block wrap" id="work" aria-labelledby="work-title">
+        <header class="block-head" data-reveal>
+          <span class="block-num">02</span>
+          <p class="block-label">Our work</p>
+          <h2 id="work-title">Recent jobs</h2>
+        </header>
+        <ul class="work">
+          {
+            c.projects.map((p, i) => (
+              <li class="job" data-reveal style={`--i:${i}`}>
+                <Picture
+                  photo={p.photo}
+                  widths={[360, 480, 640, 900]}
+                  sizes="(min-width: 900px) 30vw, 92vw"
+                  aspect={4 / 3}
+                  class="job-photo"
+                />
+                <p class="job-meta">
+                  {p.kind} · {p.place}
+                  {p.year && ` · ${p.year}`}
+                </p>
+                <h3>{p.title}</h3>
+                {p.note && <p>{p.note}</p>}
+                {p.fitted.length > 0 && (
+                  <p class="job-fitted">
+                    <span>Fitted</span> {p.fitted.join(", ")}
+                  </p>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      {
+        c.testimonials.length > 0 && (
+          <section class="voices" id="clients" aria-labelledby="clients-title">
+            <div class="wrap">
+              <header class="block-head" data-reveal>
+                <span class="block-num">03</span>
+                <p class="block-label">Clients</p>
+                <h2 id="clients-title">What our clients said</h2>
+              </header>
+              <ul class="quotes">
+                {c.testimonials.map((t, i) => (
+                  <li data-reveal style={`--i:${i}`}>
+                    <figure>
+                      <blockquote>
+                        <p>{t.quote}</p>
+                      </blockquote>
+                      <figcaption>
+                        <strong>{t.name}</strong>
+                        {t.place && <span>{t.place}</span>}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      <section class="block wrap areas" id="areas" aria-labelledby="areas-title">
+        <header class="block-head" data-reveal>
+          <span class="block-num">04</span>
+          <p class="block-label">Where we work</p>
+          <h2 id="areas-title" class="sr-only">Where we work</h2>
+        </header>
+        <ul class="cities">
+          {b.areas.map((a, i) => <li data-reveal style={`--i:${i}`}>{a}</li>)}
+        </ul>
+        <p class="areas-note" data-reveal>
+          Most of our jobs are in {list(b.areas)}. We also take jobs all over India.
+        </p>
+      </section>
+
+      <section class="block wrap" id="questions" aria-labelledby="questions-title">
+        <header class="block-head" data-reveal>
+          <span class="block-num">05</span>
+          <p class="block-label">Questions</p>
+          <h2 id="questions-title">Questions people ask us</h2>
+        </header>
+        <div class="faqs">
+          {
+            c.faqs.map((f, i) => (
+              <details data-reveal style={`--i:${i % 4}`} name="faq">
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="block wrap enquire" id="enquire" aria-labelledby="enquire-title">
+        <div class="enquire-text" data-reveal>
+          <header class="block-head">
+            <span class="block-num">06</span>
+            <p class="block-label">Enquire</p>
+            <h2 id="enquire-title">Send us an enquiry</h2>
+          </header>
+          <p>
+            Tell us the city, the size of the room and what you need. If you’d rather talk, call us or send a
+            WhatsApp message.
+          </p>
+          <dl class="contact">
+            <div><dt>Call</dt><dd><a href={tel}>{b.phone}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={whatsapp} rel="noopener">Send a message</a></dd></div>
+            <div><dt>Email</dt><dd><a href={mail}>{b.email}</a></dd></div>
+            {b.hours && <div><dt>Open</dt><dd>{b.hours}</dd></div>}
+          </dl>
+        </div>
+
+        <form
+          class="ticket"
+          action="/api/enquiry"
+          method="post"
+          data-reveal
+          data-enquiry
+          data-whatsapp={whatsapp}
+          data-email={b.email}
+        >
+          <p class="ticket-top" aria-hidden="true">
+            <span>{b.name}</span><span data-ticket-label data-label="Enquiry" data-sent="Received">Enquiry</span>
+          </p>
+          <div class="ticket-sent" hidden>
+            <h3 tabindex="-1">Thank you, <span data-sent-name></span>.</h3>
+            <p>Your enquiry has reached us. We’ll reply by phone or email.</p>
+            <p>If it’s urgent, call <a href={tel}>{b.phone}</a>.</p>
+          </div>
+          <div class="ticket-body">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-phone">Mobile</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-product">What do you need?</label>
+              <select id="f-product" name="product" required>
+                <option value="">Choose one</option>
+                {products.map((p) => <option>{p}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-message">About the room <span>(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="2000" placeholder="Size, city, seats, budget"></textarea>
+            </div>
+            <div class="trap" aria-hidden="true">
+              <label for="f-website">Leave this empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+          </div>
+          <div class="ticket-stub">
+            <span class="perf" aria-hidden="true"></span>
+            <button class="btn btn-red" type="submit">Send enquiry</button>
+            <button class="btn btn-line" type="button" data-again hidden>Send another enquiry</button>
+            <p class="stub-note">We reply by phone or email.</p>
+            <noscript>
+              <p class="noscript-note">
+                This form needs JavaScript. Please <a href={whatsapp} rel="noopener">send us a WhatsApp message</a>,
+                call <a href={tel}>{b.phone}</a> or email <a href={mail}>{b.email}</a>.
+              </p>
+            </noscript>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <script>
+          import "../scripts/enquiry-form.ts";
+        </script>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <p class="foot-name">{b.name}</p>
+        <p>
+          Cinema and home theatre equipment, supplied and fitted.<br />
+          {b.areas.join(" · ")}
+        </p>
+        <p>
+          <a href={tel}>{b.phone}</a><br />
+          <a href={mail}>{b.email}</a>
+        </p>
+        <p><a class="foot-3d" href="/">Visit our 3D theatre <span aria-hidden="true">→</span></a></p>
+        <p class="foot-small">© {new Date().getFullYear()} {b.name}</p>
+      </div>
+    </footer>
+
+    <nav class="action-bar" aria-label="Quick contact">
+      <a href={tel}>Call</a>
+      <a href={whatsapp} rel="noopener">WhatsApp</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+
+    {c.isTest && import.meta.env.DEV && <p class="test-flag">Test content</p>}
+  </body>
+</html>

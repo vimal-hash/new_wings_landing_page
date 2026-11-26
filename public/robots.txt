@@ -1,0 +1,4 @@
+# This is the landing site's own host. Visitors and Google reach these pages through the main domain,
+# whose robots.txt comes from the main site. Block this host so it never shows up in search results.
+User-agent: *
+Disallow: /
