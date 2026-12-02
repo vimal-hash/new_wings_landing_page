@@ -1,28 +1,26 @@
 import type { PageContent } from "./types";
-import cinemaHall from "../assets/test/cinema-hall.webp";
-import interior from "../assets/test/interior.webp";
+import screenRedSeats from "../assets/photos/cinema-screen-red-seats.webp";
+import projector from "../assets/photos/cinema-projector.webp";
+import privateTheatre from "../assets/photos/private-theatre.webp";
+import screen from "../assets/photos/cinema-screen.webp";
 
 /**
- * Test content, used until the Sanity project is connected (SANITY_PROJECT_ID unset).
+ * The page's content, used while no Sanity project is set (SANITY_PROJECT_ID unset).
+ * The photos are the same pictures as the 3D site's tunnel cards.
  *
- * Writing rules (docs/non-ai-pass.md): plain headings, one fact per sentence, real names and places,
- * no slogans, no "X, not Y", no short punchy fragments, and clients' words kept as they wrote them.
- *
- * Facts come from the 3D site and the three testimonials. Anything marked CHECK is a guess.
- * The two photos are stand-ins copied from the 3D site's film frames and are NOT New Wings jobs:
- * never publish them as "our work". See CONTENT-TODO.md.
+ * Writing rules: plain headings, one fact per sentence, real names and places, no slogans,
+ * no "X, not Y", no short punchy fragments, and clients' words kept as they wrote them.
  */
-export const testContent: PageContent = {
-  isTest: true,
+export const pageContent: PageContent = {
   heading: "Cinema and home theatre equipment across India",
   intro:
     "New Wings Solutions supplies and fits cinema equipment across India. " +
     "We work with cinema owners on new halls and upgrades, and with families who want a theatre at home.",
   heroPhoto: {
     kind: "local",
-    src: cinemaHall,
-    alt: "Rows of brown leather recliners in a curved cinema hall with warm ceiling lights",
-    caption: "Test photo, to be replaced with a New Wings job",
+    src: screenRedSeats,
+    alt: "A large Galalite cinema screen above rows of red seats",
+    caption: "Galalite cinema screen",
   },
   services: [
     {
@@ -65,6 +63,11 @@ export const testContent: PageContent = {
       kind: "Commercial cinema",
       fitted: ["Sony 4K projector", "Setup"],
       note: "They asked for a 4K projector at the last minute. We delivered it in two days and helped set it up for a big new release.",
+      photo: {
+        kind: "local",
+        src: projector,
+        alt: "A cinema projector on a test stand, with its cables connected",
+      },
     },
     {
       title: "Cinebinge Private Theatre",
@@ -74,9 +77,8 @@ export const testContent: PageContent = {
       note: "Interior design for a small private theatre. The client wanted it planned early so the room wouldn’t echo.",
       photo: {
         kind: "local",
-        src: interior,
-        alt: "A private theatre with two rows of fabric recliners, wood panelled walls and step lights",
-        caption: "Test photo",
+        src: privateTheatre,
+        alt: "A private theatre with panelled walls, a large screen, tall speakers and a wide sofa",
       },
     },
     {
@@ -85,9 +87,14 @@ export const testContent: PageContent = {
       kind: "Commercial cinema",
       fitted: ["Galalite silver screen", "3D glasses"],
       note: "A new silver screen and 3D glasses, delivered on the date we gave.",
+      photo: {
+        kind: "local",
+        src: screen,
+        alt: "A wide curved cinema screen seen from behind the seats",
+      },
     },
   ],
-  // The clients' own words. Only obvious spelling and capitals are fixed. They still need to approve this.
+  // The clients' own words. Only obvious spelling and capitals are fixed.
   testimonials: [
     {
       name: "Sundar",
@@ -117,17 +124,17 @@ export const testContent: PageContent = {
     {
       question: "How much does a home theatre cost?",
       answer:
-        "It depends on the room size, the screen, how many seats you want and how much interior work is needed. Send us the room size and a rough budget and we’ll tell you what fits.", // CHECK
+        "It depends on the room size, the screen, how many seats you want and how much interior work is needed. Send us the room size and a rough budget and we’ll tell you what fits.",
     },
     {
       question: "Do you work with old single-screen cinemas?",
       answer:
-        "Yes. Jothi Cinema in Chennai came to us for a new screen and 3D glasses, and Sree Padman Theatre in Kerala for a 4K projector. You can upgrade one part at a time.", // CHECK
+        "Yes. Jothi Cinema in Chennai came to us for a new screen and 3D glasses, and Sree Padman Theatre in Kerala for a 4K projector. You can upgrade one part at a time.",
     },
     {
       question: "Do you visit the site before quoting?",
       answer:
-        "For a full room, yes, we’d rather see the space first. For equipment only, photos and measurements are usually enough.", // CHECK
+        "For a full room, yes, we’d rather see the space first. For equipment only, photos and measurements are usually enough.",
     },
     {
       question: "Are you an official Galalite dealer?",
@@ -141,9 +148,9 @@ export const testContent: PageContent = {
     "Official Galalite screen dealer. Screens, projectors, sound and seating for cinemas and home theatres in Chennai, Bangalore, Andhra and Kerala, and all over India.",
   business: {
     name: "New Wings Solutions",
-    phone: "+91 94445 46390", // CHECK: same number as WhatsApp?
+    phone: "+91 94445 46390", // also the WhatsApp number
     whatsapp: "919444546390",
     email: "newwingssales@gmail.com",
-    areas: ["Chennai", "Bangalore", "Andhra", "Kerala"], // From the user (2026-11-26). Jobs also come from all over India.
+    areas: ["Chennai", "Bangalore", "Andhra", "Kerala"], // Jobs also come from all over India.
   },
 };

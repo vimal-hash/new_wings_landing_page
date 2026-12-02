@@ -3,7 +3,7 @@
  * popup uses. On the main domain that is the same origin (this page is shown there through a rewrite), so the
  * main site needs no change.
  *
- * The rules match validateEnquiry in new_site_three/components/corridor/enquiry.ts. Keep the two in step.
+ * The rules match validateEnquiry in the main site's components/corridor/enquiry.ts. Keep the two in step.
  * The server checks again; this copy only lets the visitor see a mistake before anything is sent.
  *
  * Without JavaScript the send button is hidden and the page points to WhatsApp, phone and email

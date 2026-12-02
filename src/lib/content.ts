@@ -1,11 +1,11 @@
 import { createClient } from "@sanity/client";
 import { createImageUrlBuilder } from "@sanity/image-url";
-import { testContent } from "./test-content";
+import { pageContent } from "./page-content";
 import type { PageContent, Photo, SanityImageSource } from "./types";
 
 /**
  * The page reads New Wings' content from Sanity when building. With no Sanity project set (SANITY_PROJECT_ID),
- * it builds from the test content instead, so the site can be worked on before the client has an account.
+ * it builds from page-content.ts instead.
  */
 const projectId = import.meta.env.SANITY_PROJECT_ID as string | undefined;
 const dataset = (import.meta.env.SANITY_DATASET as string | undefined) || "production";
@@ -50,11 +50,10 @@ function toPhoto(raw: RawPhoto | null | undefined): Photo | undefined {
 }
 
 export async function getContent(): Promise<PageContent> {
-  if (!client) return testContent;
+  if (!client) return pageContent;
   const { page, business } = await client.fetch(QUERY);
   if (!page || !business) throw new Error("Sanity: the landing page or business details are not published yet");
   return {
-    isTest: false,
     heading: page.heading,
     intro: page.intro,
     heroPhoto: toPhoto(page.heroPhoto),

@@ -1156,18 +1156,3 @@ p {
     transform: scaleX(0);
   }
 }
-
-.test-flag {
-  position: fixed;
-  left: 12px;
-  bottom: 72px;
-  z-index: 30;
-  pointer-events: none;
-  padding: 0.3rem 0.6rem;
-  background: #ffd84d;
-  color: #000;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
 
-/** A photo either sits in this project (test photos) or comes from Sanity's image service. */
+/** A photo either sits in this project (src/assets/photos) or comes from Sanity's image service. */
 export type Photo =
   | { kind: "local"; src: ImageMetadata; alt: string; caption?: string }
   | { kind: "sanity"; ref: SanityImageSource; alt: string; caption?: string; width: number; height: number };
@@ -39,6 +39,4 @@ export type PageContent = {
   seoTitle: string;
   seoDescription: string;
   business: Business;
-  /** True while the page shows test content instead of New Wings' own (shows a small notice in dev only). */
-  isTest: boolean;
 };

@@ -6,7 +6,4 @@ studio/dist
 .env
 .env.*
 !.env.example
-
-# Review screenshots stay on this computer (about 50 MB of full-page PNGs)
-docs/compare/
 studio/.sanity

@@ -10,7 +10,7 @@ try {
 } catch {
   // no .env: use the host's environment variables
 }
-const SITE_URL = process.env.SITE_URL || "https://example.com"; // set to the real domain before going live (README.md)
+const SITE_URL = process.env.SITE_URL || "https://newwingssolutions.com"; // the main domain, where the page is shown at /services
 
 export default defineConfig({
   site: SITE_URL,
