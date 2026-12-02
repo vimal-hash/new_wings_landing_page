@@ -34,6 +34,7 @@ form shows its failure line.
 ## Going live (Vercel)
 
 1. Import this repo as a new Vercel project. Vercel detects Astro; no settings are needed.
+   `vercel.json` turns on `cleanUrls`, so `/services` serves `services.html` (without it, `/services` is a 404).
 2. In the **main site's** Vercel project, set `LANDING_URL` to this project's address
    (for example `https://new-wings-content.vercel.app`) and redeploy the main site.
 3. Open `https://newwingssolutions.com/services`.
