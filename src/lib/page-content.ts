@@ -15,7 +15,8 @@ export const pageContent: PageContent = {
   heading: "Cinema and home theatre equipment across India",
   intro:
     "New Wings Solutions supplies and fits cinema equipment across India. " +
-    "We work with cinema owners on new halls and upgrades, and with families who want a theatre at home.",
+    "We work with cinema owners on new halls and upgrades, and with families who want a theatre at home. " +
+    "Our office is in Mugalivakkam, Chennai.",
   heroPhoto: {
     kind: "local",
     src: screenRedSeats,
@@ -25,19 +26,19 @@ export const pageContent: PageContent = {
   services: [
     {
       name: "Home theatre",
-      text: "We fit home theatres in Chennai, Bangalore, Andhra and Kerala. We look at the room before suggesting anything, because the screen size, the projector and where the speakers go all depend on it.",
+      text: "We set up home theatres in Chennai, Bangalore, Andhra and Kerala: the projector, screen, sound, seats and acoustic treatment. We look at the room before suggesting anything, because the screen size, the projector and where the speakers go all depend on it.",
     },
     {
       name: "Private theatre",
-      text: "Small theatres for homes, clubs and offices. We plan the acoustics along with the interior, so the room doesn’t echo.",
+      text: "Private and mini theatres for homes, clubs and offices. We plan the acoustics along with the interior, so the room doesn’t echo.",
     },
     {
       name: "Commercial cinema",
-      text: "New single screens, or upgrades to a hall that’s already running, from Chennai to Kerala. You can change one part at a time if that suits the budget.",
+      text: "New single-screen theatres, or upgrades to a hall that’s already running, from Chennai to Kerala. You can change one part at a time if that suits the budget.",
     },
     {
       name: "Screens and 3D",
-      text: "We’re an official Galalite screen dealer. Silver screens for 3D and white screens for 2D, made to the size of your wall and sent all over India. We also supply 3D systems and glasses.",
+      text: "We’re an official Galalite screen dealer. Silver screens for 3D and white screens for 2D, made to the size of your wall and sent all over India. The price depends on the size and type of screen, so send us your wall width for a quote. We also supply 3D systems and glasses.",
     },
     {
       name: "Projectors",
@@ -53,7 +54,7 @@ export const pageContent: PageContent = {
     },
     {
       name: "Interiors and acoustics",
-      text: "Wall panels, ceilings, carpet and lighting. In a theatre the interior affects the sound, so we plan the two together.",
+      text: "Home theatre interior design: wall panels, acoustic panels, ceilings, carpet and lighting. In a theatre the interior affects the sound, so we plan the two together.",
     },
   ],
   projects: [
@@ -122,9 +123,9 @@ export const pageContent: PageContent = {
         "Both. Some clients buy one item from us, like a screen or a projector. Others give us the whole room, from the interior to the sound.",
     },
     {
-      question: "How much does a home theatre cost?",
+      question: "How much does a home theatre setup cost?",
       answer:
-        "It depends on the room size, the screen, how many seats you want and how much interior work is needed. Send us the room size and a rough budget and we’ll tell you what fits.",
+        "It depends on the room size, the screen, how many seats you want and how much interior work is needed. A separate theatre room costs more than a living-room setup, mostly because of the projector, the screen, the acoustic work and the seats. Send us the room size and a rough budget and we’ll tell you what fits.",
     },
     {
       question: "Do you work with old single-screen cinemas?",
@@ -141,16 +142,27 @@ export const pageContent: PageContent = {
       answer:
         "Yes. We supply and fit Galalite screens in Chennai, Bangalore, Andhra and Kerala, and send them to cinemas all over India. Silver screens if you’ll show 3D, white screens for 2D only. We’ll help you choose the size and gain for your hall.",
     },
+    {
+      question: "Where is your office?",
+      answer:
+        "Our office is at 30, Sundaravadivel Nagar, Ramakrishna Nagar Extension, Mugalivakkam, Chennai 600125. We go to the site for jobs in Chennai, Bangalore, Andhra and Kerala, and send screens and equipment all over India.",
+    },
   ],
   // The key words come first: Google cuts titles at about 60 characters. The name shows beside it as the site name.
-  seoTitle: "Cinema & Home Theatre Installation | Chennai, Bangalore, Andhra, Kerala",
+  seoTitle: "Home Theatre & Cinema Installation in Chennai, Bangalore",
   seoDescription:
-    "Official Galalite screen dealer. Screens, projectors, sound and seating for cinemas and home theatres in Chennai, Bangalore, Andhra and Kerala, and all over India.",
+    "Official Galalite dealer in Chennai. Home theatre setup, private theatres, cinema screens, projectors, sound and seats. Bangalore, Andhra, Kerala, all over India.",
   business: {
     name: "New Wings Solutions",
     phone: "+91 94445 46390", // also the WhatsApp number
     whatsapp: "919444546390",
     email: "newwingssales@gmail.com",
+    address: {
+      street: "30, Sundaravadivel Nagar, Ramakrishna Nagar Extension, Mugalivakkam",
+      city: "Chennai",
+      state: "Tamil Nadu",
+      postcode: "600125",
+    },
     areas: ["Chennai", "Bangalore", "Andhra", "Kerala"], // Jobs also come from all over India.
   },
 };

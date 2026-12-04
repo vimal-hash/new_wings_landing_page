@@ -8,8 +8,13 @@ const c = await getContent();
 const b = c.business;
 const canonical = new URL("/services", Astro.site).href;
 const tel = `tel:${b.phone.replace(/[^\d+]/g, "")}`;
-const whatsapp = `https://wa.me/${b.whatsapp}?text=${encodeURIComponent("Hello New Wings, I’d like to ask about ")}`;
+// "I found you on your website" marks WhatsApp chats that came from this page, so we can count them.
+const whatsapp = `https://wa.me/${b.whatsapp}?text=${encodeURIComponent("Hello New Wings, I found you on your website. I’d like to ask about ")}`;
 const mail = `mailto:${b.email}`;
+// The office address as one line, shown on the page (Google wants the structured data to match what people see).
+const officeLine = b.address
+  ? [b.address.street, [b.address.city, b.address.postcode].filter(Boolean).join(" "), b.address.state].filter(Boolean).join(", ")
+  : "";
 const pad = (n: number) => String(n).padStart(2, "0");
 const list = (items: string[]) =>
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
@@ -305,6 +310,7 @@ const products = [
             <div><dt>Call</dt><dd><a href={tel}>{b.phone}</a></dd></div>
             <div><dt>WhatsApp</dt><dd><a href={whatsapp} rel="noopener">Send a message</a></dd></div>
             <div><dt>Email</dt><dd><a href={mail}>{b.email}</a></dd></div>
+            {officeLine && <div><dt>Office</dt><dd>{officeLine}</dd></div>}
             {b.hours && <div><dt>Open</dt><dd>{b.hours}</dd></div>}
           </dl>
         </div>
@@ -387,6 +393,7 @@ const products = [
         <p>
           <a href={tel}>{b.phone}</a><br />
           <a href={mail}>{b.email}</a>
+          {officeLine && <><br />{officeLine}</>}
         </p>
         <p><a class="foot-3d" href="/">Visit our 3D theatre <span aria-hidden="true">→</span></a></p>
         <p class="foot-small">© {new Date().getFullYear()} {b.name}</p>
