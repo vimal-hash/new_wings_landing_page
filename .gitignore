@@ -7,3 +7,7 @@ studio/dist
 .env.*
 !.env.example
 studio/.sanity
+
+# SEO workflow, private mode: plans, numbers and raw data stay on this computer.
+# The leading slash matters: "seo/" would also hide site code in folders like src/components/seo/.
+/seo/
