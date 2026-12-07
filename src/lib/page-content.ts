@@ -164,5 +164,6 @@ export const pageContent: PageContent = {
       postcode: "600125",
     },
     areas: ["Chennai", "Bangalore", "Andhra", "Kerala"], // Jobs also come from all over India.
+    gstin: "33ALJPM9793J1ZD",
   },
 };

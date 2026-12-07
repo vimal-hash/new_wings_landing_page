@@ -40,6 +40,7 @@ export const siteSettings = defineType({
     }),
     defineField({ name: "hours", title: "Opening hours", type: "string", description: "e.g. Mon to Sat, 9:30 am to 7 pm" }),
     defineField({ name: "mapLink", title: "Google Maps link", type: "url" }),
+    defineField({ name: "gstin", title: "GSTIN", type: "string", description: "GST registration number, e.g. 33ALJPM9793J1ZD" }),
     defineField({
       name: "areas",
       title: "Where you work",

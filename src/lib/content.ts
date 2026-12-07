@@ -76,6 +76,8 @@ export async function getContent(): Promise<PageContent> {
       hours: business.hours,
       mapLink: business.mapLink,
       areas: business.areas ?? [],
+      // The GST number from Sanity once it is filled in there; until then the one on file.
+      gstin: business.gstin || pageContent.business.gstin,
     },
   };
 }

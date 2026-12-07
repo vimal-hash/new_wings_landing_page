@@ -65,6 +65,7 @@ const structured = {
       email: b.email,
       image: shareImage,
       address,
+      ...(b.gstin ? { taxID: b.gstin } : {}),
       description: c.intro,
       // Short names on the page ("Andhra") become the full names Google matches; jobs also come from all of India.
       areaServed: [
@@ -396,7 +397,7 @@ const products = [
           {officeLine && <><br />{officeLine}</>}
         </p>
         <p><a class="foot-3d" href="/">Visit our 3D theatre <span aria-hidden="true">→</span></a></p>
-        <p class="foot-small">© {new Date().getFullYear()} {b.name}</p>
+        <p class="foot-small">© {new Date().getFullYear()} {b.name}{b.gstin && <> · GSTIN {b.gstin}</>}</p>
       </div>
     </footer>
 

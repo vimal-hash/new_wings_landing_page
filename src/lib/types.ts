@@ -26,6 +26,7 @@ export type Business = {
   hours?: string;
   mapLink?: string;
   areas: string[];
+  gstin?: string; // GST registration number, shown in the footer and given to Google as taxID
 };
 
 export type PageContent = {
