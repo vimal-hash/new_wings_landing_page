@@ -370,6 +370,13 @@ p {
   border-block: 1.5px solid var(--ink);
 }
 
+/* Small phones: the last column is as wide as the word "Galalite", which would otherwise push the page sideways. */
+@media (max-width: 520px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) min-content;
+  }
+}
+
 .facts p {
   display: flex;
   flex-direction: column;
@@ -1118,6 +1125,17 @@ p {
 
   .facts span {
     font-size: 0.78rem;
+  }
+}
+
+/* The smallest phones (320 px): the name and the numbers a little smaller, so nothing runs past the edge. */
+@media (max-width: 350px) {
+  .mark {
+    font-size: 1.12rem;
+  }
+
+  .facts strong {
+    font-size: 1.4rem;
   }
 }
 
