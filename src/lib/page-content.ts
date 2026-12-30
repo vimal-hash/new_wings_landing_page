@@ -38,11 +38,11 @@ export const pageContent: PageContent = {
     },
     {
       name: "Screens and 3D",
-      text: "We’re an official Galalite screen dealer. Silver screens for 3D and white screens for 2D, made to the size of your wall and sent all over India. The price depends on the size and type of screen, so send us your wall width for a quote. We also supply 3D systems and glasses.",
+      text: "We’re an official Galalite projector screen dealer in Chennai. Silver screens for 3D and white screens for 2D, made to the size of your wall and sent to Bangalore, Andhra, Kerala and all over India. The price depends on the size and type of screen, so send us your wall width for a quote. We also supply 3D systems and glasses.",
     },
     {
       name: "Projectors",
-      text: "4K and laser projectors, with lamps and spares. Sree Padman Theatre in Kerala needed a 4K Sony at short notice, and we delivered it in two days.",
+      text: "4K and laser projectors for cinemas and home theatres, with lamps and spares. The price depends mostly on how bright the projector has to be for your screen. Sree Padman Theatre in Kerala needed a 4K Sony at short notice, and we delivered it in two days.",
     },
     {
       name: "Sound",
@@ -128,6 +128,11 @@ export const pageContent: PageContent = {
         "It depends on the room size, the screen, how many seats you want and how much interior work is needed. A separate theatre room costs more than a living-room setup, mostly because of the projector, the screen, the acoustic work and the seats. Send us the room size and a rough budget and we’ll tell you what fits.",
     },
     {
+      question: "How much does it cost to build a theatre in Tamil Nadu or Kerala?",
+      answer:
+        "The equipment and interior cost depends on the number of seats, the width of the screen, the projector, the sound system and how much interior work the hall needs. The land and the building are a separate cost. If your hall is already running, changing one part, like the screen or the projector, costs much less than fitting out a new one. Send us the hall size and the number of seats and we’ll quote for the equipment and the interior.",
+    },
+    {
       question: "Do you work with old single-screen cinemas?",
       answer:
         "Yes. Jothi Cinema in Chennai came to us for a new screen and 3D glasses, and Sree Padman Theatre in Kerala for a 4K projector. You can upgrade one part at a time.",
@@ -138,9 +143,9 @@ export const pageContent: PageContent = {
         "For a full room, yes, we’d rather see the space first. For equipment only, photos and measurements are usually enough.",
     },
     {
-      question: "Are you an official Galalite dealer?",
+      question: "Are you an official Galalite screen dealer in Chennai?",
       answer:
-        "Yes. We supply and fit Galalite screens in Chennai, Bangalore, Andhra and Kerala, and send them to cinemas all over India. Silver screens if you’ll show 3D, white screens for 2D only. We’ll help you choose the size and gain for your hall.",
+        "Yes, New Wings Solutions is an official Galalite screen dealer in Chennai. We supply and fit Galalite screens in Chennai, Bangalore, Andhra and Kerala, and send them to cinemas all over India. Silver screens if you’ll show 3D, white screens for 2D only. We’ll help you choose the size and gain for your hall. If you already have a model in mind, such as Prism 3D or Mirage XDL, tell us and we’ll quote for it.",
     },
     {
       question: "Where is your office?",
